@@ -13,7 +13,7 @@ import time
 
 INSTANCE = '9f148c55-da61-486b-97f4-50df26b65893'
 KEY_HASH = 'acc683b7e2fb49fb4596f18d63847c75aae0ce9d4ea62626363343eb793a2d8d'
-TARGET = Path('/opt/server/management/config/caddy/certs/prichal-kvant-public-pds.crt')
+TARGET = Path('/srv/apps/management/config/caddy/certs/prichal-kvant-public-pds.crt')
 RECEIPTS = Path('/var/lib/prichal-kvant-public-pds-trust')
 
 

@@ -18,7 +18,7 @@ import traceback
 
 INSTANCE = '2395105c-9958-47b5-ae8b-5b0424cbfc4f'
 HOST = 'pds-2395105c995847b5ae8b5b0424cbfc4f.subcult.tv'
-BASE = Path('/opt/server/management/config/caddy')
+BASE = Path('/srv/apps/management/config/caddy')
 ROOT = Path('/var/lib/prichal-managed-publisher')
 RENDERER = Path('/usr/local/libexec/prichal/managed-edge')
 PARENT = BASE / 'sites/prichal.Caddyfile'

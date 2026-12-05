@@ -12,7 +12,7 @@ def read(command):
 
 
 def qualify(image_reference, revision):
-    state = Path.home() / '.local/state/fleet-deploy/prichal-web'
+    state = Path('/srv/apps/prichal-web/deploy/state')
     registration = json.loads((state / 'registration.json').read_text())
     api = json.loads(read(['docker', 'inspect', 'prichal-api-1']))[0]
     assert api['State']['Running']

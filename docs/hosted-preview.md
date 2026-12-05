@@ -49,4 +49,4 @@ Start the previous release's images with its commit: `PRICHAL_REVISION=<previous
 
 ## Edge
 
-Almaz `/opt/server/management/config/caddy/sites/prichal.Caddyfile` proxies both hostnames to `10.0.0.57:3090` and preserves the Host header. The app host imports the `authelia` snippet. `*.subcult.tv` already reaches Almaz through the Cloudflare tunnel, so no DNS change is needed.
+Almaz `/srv/apps/management/config/caddy/sites/prichal.Caddyfile` proxies both hostnames to `10.0.0.57:3090` and preserves the Host header. The app host imports the `authelia` snippet. `*.subcult.tv` already reaches Almaz through the Cloudflare tunnel, so no DNS change is needed.

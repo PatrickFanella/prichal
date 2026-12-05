@@ -28,15 +28,16 @@ authorized key accepts only Kvant's verified LAN source and a fixed receiver
 with the `prichal-web` profile. It refuses a shell and API-service selection.
 Kvant and the actual Kuznya CI guest passed the key probes.
 
-The pinned receiver is `ecc088dad74351b536f156b351cf199e95e3f220` with SHA-256
-`dacc492837156415955878b3eabc45466cf594f0d3ddc93d95b839fc799f4a3b`.
+The receiver runs as `patrick` from
+`/usr/local/lib/fleet-deploy/a59796d9fa607cb2f2a422b045ed99a9fa6ce92f/receiver.py`
+(SHA-256 `a9ea4e0006d5622336bbfb5b8d8c2385769ffbad7549f581e36bca923a5591fa`).
 The private profile and resolved web-only Compose baseline are
-`~/.config/fleet-deploy/prichal-web.json` and
-`~/.config/fleet-deploy/prichal-web-compose.json`. They preserve the web
+`/srv/apps/prichal-web/deploy/profile.json` and
+`/srv/apps/prichal-web/deploy/compose.json`. They preserve the web
 listener, resources, isolation, tmpfs and existing networks. They contain no
 management credential values and do not resolve unrelated services on deploy.
 Registration and recovery receipts are under
-`~/.local/state/fleet-deploy/prichal-web/`.
+`/srv/apps/prichal-web/deploy/state/`.
 
 The receiver requires the current main revision, immutable OCI source identity,
 an app deployment lock and the registered runtime guard. Main is checked again
@@ -47,7 +48,9 @@ the registered API image and unchanged ready/schema response. A mismatched
 management image was refused in qualification before activation.
 
 Install that hook from the checked, merged source at the exact hash/path in the
-host registration before allowing the first main promotion. A missing hook fails
+host registration before allowing the first main promotion. It is installed
+root-owned at `/usr/local/lib/fleet-deploy/prichal-web/<file SHA-256>/check-web-api.py`,
+and the profile's `pre_deploy_command` names that path. A missing hook fails
 before activation; install it and retry the failed main run using the accepted
 artifact. Do not bypass it or rebuild a different image under the accepted SHA.
 

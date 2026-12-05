@@ -13,7 +13,7 @@ import time
 
 INSTANCE = 'e8e82a65-7aa8-4e37-9306-0de701bf1b19'
 KEY_HASH = '284f770cb482ec7400981d1507daa5bad427e4d8d45cf90a84d63825d7b49b66'
-TARGET = Path('/opt/server/management/config/caddy/certs/prichal-pilot-ingress.crt')
+TARGET = Path('/srv/apps/management/config/caddy/certs/prichal-pilot-ingress.crt')
 RECEIPTS = Path('/var/lib/prichal-pilot-trust')
 
 
