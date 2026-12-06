@@ -364,6 +364,10 @@ func testFixedRuntimeAndRetry(t *testing.T, mode string) {
 			t.Fatal("restored edge did not renew", err, restarts)
 		}
 		// A restart that fails after the renewed file is in place is retried next time.
+		// The edge has run for a while before its identity expires. Backdate its start:
+		// file mtimes come from the kernel's coarse clock, which can lag time.Now() by a
+		// few milliseconds, so a start recorded just before renewal can look newer.
+		started["pds-ass-edge-"+id] = time.Now().Add(-time.Minute).UTC().Format(time.RFC3339Nano)
 		expire()
 		failRestart = true
 		if _, err = reconstructed.EnsureManaged(context.Background(), id); err == nil {
