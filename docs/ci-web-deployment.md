@@ -22,11 +22,13 @@ sign-up, worker execution and managed PDS admission retain their existing gates.
 
 ## Receiver and admission
 
-Gitea holds only `HOMELAB_DEPLOY_KEY` and `HOMELAB_KNOWN_HOSTS` for this job.
-The operator owns the key; its review/rotation date is February 3, 2027. Dozor's
-authorized key accepts only Kvant's verified LAN source and a fixed receiver
+The GitHub Actions deploy job runs in the `production` environment, which
+only `main` can use, and reaches Dozor over the tailnet. It reads
+`DEPLOY_TARGET`, `HOMELAB_DEPLOY_KEY` and `HOMELAB_KNOWN_HOSTS` from that
+environment; Gitea holds no deploy secrets. The operator owns the key; its
+review/rotation date is February 3, 2027. Dozor's authorized key for `patrick`
+accepts only tailnet sources (`from="100.64.0.0/10"`) and a fixed receiver
 with the `prichal-web` profile. It refuses a shell and API-service selection.
-Kvant and the actual Kuznya CI guest passed the key probes.
 
 The receiver runs as `patrick` from
 `/usr/local/lib/fleet-deploy/a59796d9fa607cb2f2a422b045ed99a9fa6ce92f/receiver.py`
